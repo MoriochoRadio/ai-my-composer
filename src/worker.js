@@ -4,7 +4,7 @@ importScripts.apply(self, ['kernel', 'theory', 'known', 'genres', 'genome', 'com
   const MC = self.MC; let mind = null, stop = 0;
   // 화면에 그릴 구멍: 언제, 어느 줄, 얼마나 세게
   function holes(p) { const out = []; for (const t of p.tracks) { if (!t.notes.length || t.kind === 'tex' || t.name === 'fx') continue; for (const n of t.notes) { let row, pt = 'lead'; if (t.name === 'kick') { row = 0; pt = 'beat'; } else if (t.name === 'snare') { row = 1; pt = 'beat'; } else if (t.name === 'hat' || t.name === 'perc') { row = 2; pt = 'beat'; } else if (t.name === 'bass') { row = 3 + (n.p - 30) / 20; pt = 'bass'; } else if (t.name === 'keys' || t.name === 'pad' || t.name === 'arp') { row = 4.7 + (n.p - 48) / 9.6; pt = 'harm'; if (t.name === 'pad') continue; } else { if (t.name === 'dbl') continue; row = 8.9 + (n.p - 56) / 13; } out.push([+n.t.toFixed(3), +Math.min(11.7, Math.max(row, 0)).toFixed(2), +n.v.toFixed(2), +Math.min(n.d, 16).toFixed(2), pt]); } } return out; }
-  const info = (p, g) => ({ holes: holes(p), beats: p.beats, bpm: p.bpm, sec: p.beats * 60 / p.bpm + (p.tail || 0), sections: p.sections, motif: p.motif || null });
+  const info = (p, g) => ({ holes: holes(p), beats: p.beats, bpm: p.bpm, sec: p.beats * 60 / p.bpm + (p.tail || 0), sections: p.sections, motif: p.motif || null, lufs: p.lufs });
   const about = () => ({ n: mind.n, stage: mind.stage, weights: mind.weights(.8), notes: mind.explain().slice(0, 14), hits: mind.hits(20), motifs: mind.motifs().slice(0, 4).map(m => ({ m: m.x, w: m.w })) });
   const J = {
     pair(m, o) { const p = MC.composer.plan(m.g, 'pair', { tries: m.tries }), r = MC.engine.render(p); return [{ info: info(p, m.g), L: r.L, R: r.R, lufs: r.lufs }, [r.L.buffer, r.R.buffer]]; },
