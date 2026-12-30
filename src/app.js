@@ -1,6 +1,6 @@
 // 화면 전체를 잇는 곳
 (function (G) {
-  const MC = G.MC, { Strip, Sheet, Creature, HUE, INK, cover } = MC.view, P = MC.player, Q = MC.genres, GN = MC.genome, $ = id => document.getElementById(id), KEY = 'my-composer-1', V = '?v=2';
+  const MC = G.MC, { Strip, Sheet, Creature, HUE, INK, cover } = MC.view, P = MC.player, Q = MC.genres, GN = MC.genome, $ = id => document.getElementById(id), KEY = 'my-composer-1', V = '?v=3';
   const calm = G.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   // ---- 말 ----
   const bat = w => { const c = w.charCodeAt(w.length - 1); if (c >= 0xac00 && c <= 0xd7a3) return (c - 0xac00) % 28; return /[013678lmnr]$/i.test(w) ? 1 : 0; };
