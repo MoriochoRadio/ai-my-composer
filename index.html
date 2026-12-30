@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나만의 작곡가</title>
+<meta name="description" content="두 곡 중 좋은 쪽을 고르면 AI 작곡가가 내 취향을 배워 나만의 곡을 써 줍니다.">
+<meta name="theme-color" content="#b9c0f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b9c0f7'/%3E%3Cg fill='%23ff7ab6'%3E%3Ccircle cx='16' cy='6' r='3'/%3E%3Ccircle cx='7' cy='12' r='3'/%3E%3Ccircle cx='25' cy='12' r='3'/%3E%3C/g%3E%3Cg fill='%23ffb52e'%3E%3Ccircle cx='8' cy='22' r='3'/%3E%3Ccircle cx='24' cy='22' r='3'/%3E%3Ccircle cx='16' cy='26' r='3'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='12' cy='15' r='4'/%3E%3Ccircle cx='20' cy='15' r='4'/%3E%3C/g%3E%3Cg fill='%231d1852'%3E%3Ccircle cx='12.6' cy='15' r='2'/%3E%3Ccircle cx='20.6' cy='15' r='2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header>
+  <h1>나만의 작곡가</h1>
+  <nav role="tablist" aria-label="화면">
+    <button role="tab" id="tab-pick" aria-controls="pick" aria-selected="true">고르기</button>
+    <button role="tab" id="tab-song" aria-controls="song" aria-selected="false" tabindex="-1">곡 부탁하기</button>
+    <button role="tab" id="tab-album" aria-controls="album" aria-selected="false" tabindex="-1">앨범</button>
+    <button role="tab" id="tab-note" aria-controls="note" aria-selected="false" tabindex="-1">작곡 노트</button>
+  </nav>
+  <label class="vol">소리 <input type="range" id="vol" min="0" max="100" value="80" aria-label="소리 크기"></label>
+</header>
+<main>
+  <section id="pick" role="tabpanel" aria-labelledby="tab-pick" class="stage">
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <div class="side" id="sideA">
+      <button class="slot" id="slotA" aria-label="위 곡 듣기"></button>
+      <div class="ctl"><button class="play" id="playA">위 곡 듣기</button><button class="choose" id="chooseA">위 곡이 더 좋아요</button><span class="what" id="whatA"></span></div>
+    </div>
+    <div class="mid">
+      <div class="body" id="body"></div>
+      <div class="talk">
+        <p id="say" aria-live="polite"></p>
+        <div class="acts" id="acts"></div>
+      </div>
+    </div>
+    <div class="side" id="sideB">
+      <button class="slot" id="slotB" aria-label="아래 곡 듣기"></button>
+      <div class="ctl"><button class="play" id="playB">아래 곡 듣기</button><button class="choose" id="chooseB">아래 곡이 더 좋아요</button><span class="what" id="whatB"></span></div>
+    </div>
+  </section>
+
+  <section id="song" role="tabpanel" aria-labelledby="tab-song" hidden>
+    <div class="ask">
+      <canvas id="singer" aria-hidden="true"></canvas>
+      <div class="askbox">
+        <p id="sing" aria-live="polite"></p>
+        <div class="row">
+          <button class="main" id="compose">한 곡 써 주세요</button>
+          <label class="seg"><input type="radio" name="len" value="full" checked><span>2~3분</span></label><label class="seg"><input type="radio" name="len" value="taste"><span>30초</span></label>
+        </div>
+        <label class="adv">늘 좋아하던 대로 <input type="range" id="adv" min="0" max="100" value="25" aria-label="모험하는 정도"> 엉뚱하게</label>
+      </div>
+    </div>
+    <div id="work" hidden>
+      <div class="title"><input id="title" maxlength="40" aria-label="곡 이름"><span id="kind"></span><button class="link" id="nameit">장르 이름 붙이기</button></div>
+      <div class="row deck"><button class="main" id="toggle">재생</button><span id="clock">0:00</span><button id="love">이 순간 좋아요</button><span class="gap"></span><button id="mp3">MP3 저장</button><button id="wav">WAV 저장</button><button id="mid">MIDI 저장</button></div>
+      <canvas id="sheet" aria-label="곡 전체의 악보. 누르면 그 자리부터 들려요" role="img"></canvas>
+      <p class="hint">누르면 그 자리부터 들려요.</p>
+      <h2>마음에 드는 것만 잠그고 나머지를 다시 쓰기</h2>
+      <div class="parts" id="parts"></div>
+      <button class="main alt" id="again">잠근 것만 두고 다시 쓰기</button>
+    </div>
+  </section>
+
+  <section id="album" role="tabpanel" aria-labelledby="tab-album" hidden>
+    <div id="shelf"></div>
+  </section>
+
+  <section id="note" role="tabpanel" aria-labelledby="tab-note" hidden>
+    <div class="cols">
+      <div>
+        <h2 id="who"></h2>
+        <ul id="learned"></ul>
+      </div>
+      <div>
+        <h2>맞힌 기록</h2>
+        <p id="hits"></p><div id="track" role="img" aria-label="고를 때마다 맞혔는지"></div>
+        <h2>좋아하는 종이 색</h2>
+        <div id="colors"></div>
+        <h2>입에 붙은 가락</h2>
+        <div id="motifs"></div>
+        <h2>직접 이름 붙인 장르</h2>
+        <div id="named"></div>
+      </div>
+    </div>
+    <details><summary>어떻게 배우나요?</summary>
+      <p>곡 하나는 빠르기, 화음, 멜로디, 드럼, 악기처럼 쉰 가지가 넘는 선택으로 정해집니다. 고르실 때마다 어떤 선택이 마음에 드셨는지 계산해 두고, 다음에는 답을 들으면 가장 많이 배울 두 곡을 골라 옵니다.</p>
+      <p>맞힘 기록은 고르시기 전에 적어 둔 예상과 견준 것이에요. 가끔은 일부러 취향 밖의 곡도 들려드려요. 소리는 전부 이 브라우저가 계산해서 만들고, 배운 것과 앨범은 이 기기에만 남습니다.</p>
+      <p>키보드: 1과 2로 듣고, Enter로 방금 들은 쪽을 고르고, 스페이스로 멈춥니다.</p></details>
+    <div class="row keep"><button id="export">배운 것 내보내기</button><button id="import">가져오기</button><button id="reset" class="danger">처음부터 다시 키우기</button><input type="file" id="file" accept="application/json" hidden></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="src/theory.js?v=1"></script>
+<script src="src/known.js?v=1"></script>
+<script src="src/genres.js?v=1"></script>
+<script src="src/genome.js?v=1"></script>
+<script src="src/taste.js?v=1"></script>
+<script src="src/mind.js?v=1"></script>
+<script src="src/composer.js?v=1"></script>
+<script src="src/engine.js?v=1"></script>
+<script src="src/midi.js?v=1"></script>
+<script src="src/player.js?v=1"></script>
+<script src="src/view.js?v=1"></script>
+<script src="src/app.js?v=1"></script>
+</body>
+</html>

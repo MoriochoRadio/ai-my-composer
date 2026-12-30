@@ -55,6 +55,6 @@
   function judge(m, o) { if (m.length < 2) return -5; let s = 0, rep = 0, dirs = 0, hi = -99, lo = 99; for (let i = 0; i < m.length; i++) { const n = m[i], ch = o.chordAt(n.t), pc = mod(n.p - o.root + 0, 12), rel = mod(pc, 12); hi = Math.max(hi, n.p); lo = Math.min(lo, n.p);
       const inC = ch.pcs.includes(rel), strong = Math.abs(n.t % 1) < .01; const clash = !inC && ch.pcs.some(q => mod(rel - q, 12) === 1); if (strong) s += inC ? .8 : -.35; if (clash && n.d > .4) s -= 1.6;
       if (i) { const iv = n.p - m[i - 1].p; if (iv === 0) rep++; if (Math.abs(iv) > 12) s -= 2; if (Math.abs(iv) === 6) s -= 1; if (i > 1) { const pv = m[i - 1].p - m[i - 2].p; if (Math.abs(pv) > 5) s += (Math.sign(iv) === -Math.sign(pv) && Math.abs(iv) <= 4) ? .4 : -.7; if (Math.sign(iv) !== Math.sign(pv)) dirs++; } } }
-    s /= m.length * .5; s -= Math.max(0, rep / m.length - .35) * 5; s -= Math.max(0, hi - lo - 17) * .25; if (hi - lo < 4) s -= .9; const e = m[m.length - 1]; if (o.chordAt(e.t).pcs.slice(0, 3).includes(mod(e.p - o.root, 12))) s += .3; if (m.famous) s -= 9; if (MC.known && MC.known(m)) s -= 9; return s; }
+    s /= m.length * .5; s -= Math.max(0, rep / m.length - .35) * 5; s -= Math.max(0, hi - lo - 17) * .25; if (hi - lo < 4) s -= .9; const e = m[m.length - 1]; if (o.chordAt(e.t).pcs.slice(0, 3).includes(mod(e.p - o.root, 12))) s += .3; if (MC.known && MC.known(m)) s -= 9; return s; }
   MC.theory = { rng, hash, MODES, LIGHT, mod, clamp, chord, voice, phrase, stepToMidi, CELLS };
 })(typeof globalThis !== 'undefined' ? globalThis : self);
