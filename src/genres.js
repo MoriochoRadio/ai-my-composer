@@ -135,6 +135,8 @@
     phonk: n => ({ T60A: .5, T60B: 1.7, DAMPB: 4500, SAT: .8, GLUE: 1, DUCKL: .55, DLL: .5, DLR: .75, FB: .25, LOW: .5 }),
     electro: n => ({ T60A: .8, T60B: 2.4, DAMPB: 7000, SAT: .3, GLUE: .8, DUCKL: .85, DLL: .75, DLR: .5, FB: .4, WIDE: 1.1, HIGH: 1 })
   };
+  // 다 섞은 소리의 대역별 몫(dB): 90Hz 아래, ~250, ~900, ~5000, 그 위. 장르의 일반적인 모양을 어림한 값
+  const TONE = { lofi: [-5.5, -5.5, -4.5, -11, -20], chip: [-7.5, -6.5, -5.5, -6, -12.5], synthpop: [-5, -6.5, -5.5, -8.5, -14], house: [-4, -7, -6, -9, -14.5], techno: [-3.5, -7, -6, -10.5, -15], ambient: [-10, -7, -3.5, -8.5, -19], phonk: [-3.8, -7.5, -6, -8, -14], electro: [-4.5, -7, -5.5, -8.5, -14] };
   // 곡의 짜임: [이름, 마디수, 켜는 악기]  k킥 s스네어 h햇 p퍼커션 b베이스 c화음 m멜로디 a아르페지오 x질감, 대문자 R 라이저 D 떨어짐(드롭) F 필터 열기 B 둘째 주제 V 킥 빼고 밑소리도 거름
   const FORM = {
     lofi: [['인트로', 4, 'cx'], ['벌스', 8, 'kshbcx'], ['훅', 8, 'kshpbcmx'], ['브리지', 8, 'hbcaxB'], ['벌스', 8, 'kshpbcmx'], ['훅', 8, 'kshpbcmax'], ['아웃트로', 4, 'cmx']],
@@ -146,5 +148,5 @@
     phonk: [['인트로', 4, 'cmxV'], ['예고', 4, 'cmhsxR'], ['드롭', 16, 'kshpbcmD'], ['스위치', 8, 'shcmaxRB'], ['드롭2', 16, 'kshpbcmaD'], ['반전', 8, 'kshpbcmB'], ['드롭3', 8, 'kshpbcmaD'], ['끝', 4, 'cmx']],
     electro: [['인트로', 4, 'caF'], ['벌스', 8, 'kshbcm'], ['쌓기', 8, 'shcmaRF'], ['드롭', 8, 'kshpbcmaD'], ['드롭 변주', 8, 'kshpbcma'], ['브레이크', 8, 'cmaRB'], ['드롭2', 8, 'kshpbcmaD'], ['끝드롭', 8, 'kshpbcmaB'], ['아웃트로', 4, 'cax']]
   };
-  MC.genres = { GENRES, NAME, NUM, PART, T, DEF, PROG, BEAT, KIT, INST, INAME, TNAME, MIX, MASTER, FORM, BPM: [60, 170] };
+  MC.genres = { GENRES, NAME, NUM, PART, T, DEF, PROG, BEAT, KIT, INST, INAME, TNAME, MIX, MASTER, TONE, FORM, BPM: [60, 170] };
 })(typeof globalThis !== 'undefined' ? globalThis : self);

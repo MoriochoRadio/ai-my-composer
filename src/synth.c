@@ -68,7 +68,7 @@ static f32 EV[NE][6]; // 시작(샘플), 길이(샘플), 트랙, 음높이, 세�
 static i32 nev, iev; EX(events) f32* events(void){ return &EV[0][0]; } EX(set_events) void set_events(i32 n){ nev=n; iev=0; }
 #define NA 8000
 static f32 AU[NA][5]; static i32 nau,iau; EX(autos) f32* autos(void){ return &AU[0][0]; } EX(set_autos) void set_autos(i32 n){ nau=n; iau=0; }
-// 마스터 값: 0 박자길이(샘플) 1 딜레이L(박) 2 딜레이R 3 되먹임 4 딜레이LP 5 방잔향 6 방어둡기 7 홀잔향 8 홀어둡기 9 덕킹길이(박) 10 글루 11 포화 12 저음EQ 13 고음EQ 14 전체LP 15 전체wow 16 폭 17 홀프리딜레이ms 18 중저음EQ 19 카세트 히스
+// 마스터 값: 0 박자길이(샘플) 1 딜레이L(박) 2 딜레이R 3 되먹임 4 딜레이LP 5 방잔향 6 방어둡기 7 홀잔향 8 홀어둡기 9 덕킹길이(박) 10 글루 11 포화 12 저음EQ 13 고음EQ 14 전체LP 15 전체wow 16 폭 17 홀프리딜레이ms 18 중저음EQ 19 카세트 히스 20 잔향 덕킹 21 또렷함EQ
 static f32 M[32]; EX(master) f32* master(void){ return M; }
 static f32 OL[4096],OR[4096]; EX(outl) f32* outl(void){ return OL; } EX(outr) f32* outr(void){ return OR; }
 static i32 now, solo; static i32 duckAt; static f32 duckV;
@@ -235,7 +235,7 @@ static void vDrum(Voice*v,f32*p){ i32 id=v->id; f32 vel=v->vel, lp,bp,hp, tw=v->
 static const f32 FMT[4][3]={{730,1090,2440},{450,800,2830},{300,870,2240},{530,1840,2480}}; // 아 오 우 에
 static v4 tb[BL];
 static void trackFx(i32 t){ f32*p=P[t]; Fx*f=&F[t]; v4 lp,bp,hp; i32 vec=p[FORM]>0||p[DRIVE]>0; if(vec) for(i32 n=0;n<BL;n++) tb[n]=(v4){tl[n],tr[n],0,0};
-  if(p[FORM]>0){ f32 q=clampf(p[FORM]-1,0,2.999f); i32 i=(i32)q; f32 fr=q-i; f32 g[3]; for(i32 k=0;k<3;k++) g[k]=gcoef(FMT[i][k]*(1-fr)+FMT[i+1][k]*fr); static const f32 A3[3]={0.22f,-0.154f,0.0748f}; for(i32 n=0;n<BL;n++){ v4 y=v1(0), x=tb[n]; for(i32 k=0;k<3;k++){ vsvf(f->fm[k],g[k],0.16f+0.03f*k,x,&lp,&bp,&hp); y+=bp*A3[k]; } tb[n]=y*1.6f+x*0.05f; } }
+  if(p[FORM]>0){ f32 q=clampf(p[FORM]-1,0,2.999f); i32 i=(i32)q; f32 fr=q-i; f32 g[3]; for(i32 k=0;k<3;k++) g[k]=gcoef(FMT[i][k]*(1-fr)+FMT[i+1][k]*fr); static const f32 A3[3]={0.17f,-0.175f,0.1f}; for(i32 n=0;n<BL;n++){ v4 y=v1(0), x=tb[n]; for(i32 k=0;k<3;k++){ vsvf(f->fm[k],g[k],0.16f+0.03f*k,x,&lp,&bp,&hp); y+=bp*A3[k]; } tb[n]=y*1.35f+x*0.16f; } }
   if(p[DRIVE]>0){ f32 g=db(p[DRIVE]), mx=p[DRMIX], mk=0.8f/(0.35f+0.65f*tanhF(g*0.5f)), bi=p[BIAS]; for(i32 n=0;n<BL;n++){ v4 in=tb[n], x=in*g+bi, Fq=vlncosh(x), d=x-f->adx; i4 sm=vabs(d)<0.004f; v4 y=sel(sm,vtanh(0.5f*(x+f->adx)),(Fq-f->adF)/sel(sm,v1(1),d)); f->adx=x; f->adF=Fq; f->dcv+=0.0007f*(y-f->dcv); y=(y-f->dcv)*mk; tb[n]=in*(1-mx)+y*mx; } }
   if(vec) for(i32 n=0;n<BL;n++){ tl[n]=tb[n][0]; tr[n]=tb[n][1]; }
   if(p[BITS]>0){ f32 st=exp2F(p[BITS]-1), is=1/st, dv=p[SRDIV]<1?1:p[SRDIV]; for(i32 n=0;n<BL;n++){ f->cc+=1; if(f->cc>=dv){ f->cc-=dv; f->ch[0]=floorF(tl[n]*st+0.5f)*is; f->ch[1]=floorF(tr[n]*st+0.5f)*is; } tl[n]=f->ch[0]; tr[n]=f->ch[1]; } }
@@ -267,9 +267,9 @@ static void block(f32*OLp,f32*ORp){
   for(i32 n=0;n<BL;n++){ f32 mo=dmo+dmi*n; f32 y[2]; for(i32 c=0;c<2;c++){ f32 q=dw-(c?dR:dL)-mo-10; i32 iq=(i32)floorF(q); f32 fr=q-iq; y[c]=DB[c][iq&(DLN-1)]*(1-fr)+DB[c][(iq+1)&(DLN-1)]*fr; dlp[c]+=lpc*(y[c]-dlp[c]); dhp[c]+=0.028f*(dlp[c]-dhp[c]); y[c]=dlp[c]-dhp[c]; } f32 mi=(el[n]+er[n])*0.5f; DB[0][dw]=softF(el[n]*0.35f+mi*0.65f+y[1]*fb); DB[1][dw]=softF(er[n]*0.35f+y[0]*fb+mi*0.15f); dw=(dw+1)&(DLN-1); f32 g=1-0.45f*du[n]; ml[n]+=y[0]*g; mr[n]+=y[1]*g; bl[n]+=y[0]*0.18f; br[n]+=y[1]*0.18f; }
   static f32 rl[BL],rr[BL]; rev(&RA,al,ar,rl,rr); for(i32 n=0;n<BL;n++){ ml[n]+=rl[n]; mr[n]+=rr[n]; } rev(&RB,bl,br,rl,rr); for(i32 n=0;n<BL;n++){ f32 g=1-0.55f*du[n]*(M[20]); ml[n]+=rl[n]*g; mr[n]+=rr[n]*g; }
   // 마스터: 저음 정리, EQ, 글루 압축, 포화, 테이프
-  f32 lsG=db(M[12])-1, hsG=db(M[13])-1, mdG=db(M[18])-1; f32 lp,bp,hp, gL=gcoef(30), gS=gcoef(110), gLs=gcoef(90), gHs=gcoef(6500), gMd=gcoef(320), gLP=gcoef(M[14]>100?M[14]:19000); f32 wd=M[16];
+  f32 lsG=db(M[12])-1, hsG=db(M[13])-1, mdG=db(M[18])-1, prG=db(M[21])-1; f32 lp,bp,hp, gL=gcoef(30), gS=gcoef(110), gLs=gcoef(90), gHs=gcoef(6500), gMd=gcoef(450), gPr=gcoef(2600), gLP=gcoef(M[14]>100?M[14]:19000); f32 wd=M[16];
   for(i32 n=0;n<BL;n++){ f32 m=(ml[n]+mr[n])*0.5f, s=(ml[n]-mr[n])*0.5f*wd; svf(mz,gL,1.414f,m,&lp,&bp,&hp); m=hp; svf(mz+2,gS,1.414f,s,&lp,&bp,&hp); s=hp;
-    if(lsG!=0){ svf(mz+4,gLs,1.414f,m,&lp,&bp,&hp); m+=lp*lsG; } if(mdG!=0){ svf(mz+20,gMd,1.25f,m,&lp,&bp,&hp); m+=bp*1.25f*mdG; } if(hsG!=0){ svf(mz+6,gHs,1.414f,m,&lp,&bp,&hp); m+=hp*hsG; svf(mz+8,gHs,1.414f,s,&lp,&bp,&hp); s+=hp*hsG; }
+    if(lsG!=0){ svf(mz+4,gLs,1.414f,m,&lp,&bp,&hp); m+=lp*lsG; } if(mdG!=0){ svf(mz+20,gMd,1.25f,m,&lp,&bp,&hp); m+=bp*1.25f*mdG; } if(prG!=0){ svf(mz+16,gPr,1.4f,m,&lp,&bp,&hp); m+=bp*1.4f*prG; svf(mz+18,gPr,1.4f,s,&lp,&bp,&hp); s+=bp*1.4f*prG; } if(hsG!=0){ svf(mz+6,gHs,1.414f,m,&lp,&bp,&hp); m+=hp*hsG; svf(mz+8,gHs,1.414f,s,&lp,&bp,&hp); s+=hp*hsG; }
     f32 L=m+s,Rr=m-s; if(M[10]>0){ f32 x=(L*L+Rr*Rr)*0.5f; mz[10]+=(x>mz[10]?0.0012f:0.00022f)*(x-mz[10]); if((n&7)==0){ f32 lv=1.5051500f*log2F(mz[10]*2+1e-9f)*2, ov=lv+15; f32 gr=ov>0?-ov*0.5f*M[10]:0; gc+=0.03f*(db(gr)-gc); } L*=gc; Rr*=gc; }
     if(M[11]>0){ f32 a=1+M[11]*2; L=softF(L*a)/a*(1+M[11]*0.35f); Rr=softF(Rr*a)/a*(1+M[11]*0.35f); }
     if(M[15]>0||M[19]>0){ wowP+=0.47f*ISR; if(wowP>1) wowP-=1; wowN+=0.0003f*(nz()-wowN); f32 h=M[19]*0.002f; wowb[0][wowW]=L+nz()*h; wowb[1][wowW]=Rr+nz()*h; f32 d=2+M[15]*(150+75*sinT(wowP)+7*sinT(wowP*13.1f)+wowN*1500); d=clampf(d,1,2000); f32 q=wowW-d; i32 iq=(i32)floorF(q); f32 fr=q-iq; L=wowb[0][iq&2047]*(1-fr)+wowb[0][(iq+1)&2047]*fr; Rr=wowb[1][iq&2047]*(1-fr)+wowb[1][(iq+1)&2047]*fr; wowW=(wowW+1)&2047; }
