@@ -7,7 +7,7 @@
 <meta name="description" content="두 곡 중 좋은 쪽을 고르면 AI 작곡가가 내 취향을 배워 나만의 곡을 써 줍니다.">
 <meta name="theme-color" content="#b9c0f7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b9c0f7'/%3E%3Cg fill='%23ff7ab6'%3E%3Ccircle cx='16' cy='6' r='3'/%3E%3Ccircle cx='7' cy='12' r='3'/%3E%3Ccircle cx='25' cy='12' r='3'/%3E%3C/g%3E%3Cg fill='%23ffb52e'%3E%3Ccircle cx='8' cy='22' r='3'/%3E%3Ccircle cx='24' cy='22' r='3'/%3E%3Ccircle cx='16' cy='26' r='3'/%3E%3C/g%3E%3Cg fill='%23fff'%3E%3Ccircle cx='12' cy='15' r='4'/%3E%3Ccircle cx='20' cy='15' r='4'/%3E%3C/g%3E%3Cg fill='%231d1852'%3E%3Ccircle cx='12.6' cy='15' r='2'/%3E%3Ccircle cx='20.6' cy='15' r='2'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header>
@@ -56,7 +56,7 @@
       <div class="title"><input id="title" maxlength="40" aria-label="곡 이름"><span id="kind"></span><button class="link" id="nameit">장르 이름 붙이기</button></div>
       <div class="row deck"><button class="main" id="toggle">재생</button><span id="clock">0:00</span><button id="love">이 순간 좋아요</button><span class="gap"></span><button id="mp3">MP3 저장</button><button id="wav">WAV 저장</button><button id="mid">MIDI 저장</button></div>
       <canvas id="sheet" aria-label="곡 전체의 악보. 누르면 그 자리부터 들려요" role="img"></canvas>
-      <p class="hint">누르면 그 자리부터 들려요.</p>
+      <p class="hint" id="hint">누르면 그 자리부터 들려요.</p>
       <h2>마음에 드는 것만 잠그고 나머지를 다시 쓰기</h2>
       <div class="parts" id="parts"></div>
       <button class="main alt" id="again">잠근 것만 두고 다시 쓰기</button>
@@ -92,17 +92,17 @@
   </section>
 </main>
 <div id="toast" role="status"></div>
-<script src="src/theory.js?v=7"></script>
-<script src="src/known.js?v=7"></script>
-<script src="src/genres.js?v=7"></script>
-<script src="src/genome.js?v=7"></script>
-<script src="src/taste.js?v=7"></script>
-<script src="src/mind.js?v=7"></script>
-<script src="src/composer.js?v=7"></script>
-<script src="src/engine.js?v=7"></script>
-<script src="src/midi.js?v=7"></script>
-<script src="src/player.js?v=7"></script>
-<script src="src/view.js?v=7"></script>
-<script src="src/app.js?v=7"></script>
+<script src="src/theory.js?v=8"></script>
+<script src="src/known.js?v=8"></script>
+<script src="src/genres.js?v=8"></script>
+<script src="src/genome.js?v=8"></script>
+<script src="src/taste.js?v=8"></script>
+<script src="src/mind.js?v=8"></script>
+<script src="src/composer.js?v=8"></script>
+<script src="src/engine.js?v=8"></script>
+<script src="src/midi.js?v=8"></script>
+<script src="src/player.js?v=8"></script>
+<script src="src/view.js?v=8"></script>
+<script src="src/app.js?v=8"></script>
 </body>
 </html>

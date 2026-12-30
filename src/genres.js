@@ -15,17 +15,17 @@
     techno: [.3, .1, .25, .25, .6, .85, .45, .25, .6, .85, .6, .5, .45, .55, .6, .25, .7, .5, .45, .5, .8, .12],
     ambient: [.6, .12, .16, .4, .3, .35, .55, .85, .08, .1, .12, .08, .35, .92, .6, .25, .1, .8, .3, .55, .7, .05],
     phonk: [.08, .3, .55, .3, .62, .85, .55, .3, .55, .95, .35, .92, .62, .35, .25, .45, .6, .35, .1, .55, .3, .08],
-    electro: [.42, .4, .45, .45, .55, .5, .58, .5, .55, .7, .45, .4, .66, .55, .5, .15, .7, .75, .5, .7, .6, .14]
+    electro: [.45, .4, .5, .5, .66, .5, .62, .42, .55, .74, .45, .55, .66, .55, .5, .2, .8, .82, .5, .74, .78, .12]
   };
   const DEF = {
     lofi: { bpm: [70, 88], mode: { dorian: 3, aeolian: 3, major: 3, lydian: .6 }, beat: { boom: 3, dusty: 3, lazy: 2 }, bass: { warm: 3, upright: 2 }, keys: { rhodes: 4, felt: 3, nylon: 1.2 }, comp: { lofi: 3, roll: 1.5, hold: 1 }, lead: { vibes: 2, felt: 2, kalimba: 1.4, flute: 1.4, nylon: 1.2, none: .5 }, tex: { vinyl: 4, rain: 2 }, lufs: -14.5 },
     chip: { bpm: [118, 168], mode: { major: 4, aeolian: 3, mixolydian: 1.2, dorian: 1 }, beat: { nes: 3, nesfast: 2 }, bass: { tri: 4 }, keys: { pulsearp: 4 }, comp: { chiparp: 3, chipecho: 1.5 }, lead: { pulse25: 3, pulse12: 1.5, pulse50: 2 }, tex: { none: 4 }, lufs: -14 },
-    synthpop: { bpm: [98, 126], mode: { aeolian: 3, major: 2.6, dorian: 1.2, mixolydian: .8 }, beat: { gated: 3, four80: 2 }, bass: { eighth: 3, octave: 2.4 }, keys: { juno: 3, brass: 1.4, glassfm: 1 }, comp: { hold: 2, pulse: 1.6, arp: 1.4 }, lead: { sawlead: 2.4, squarelead: 1.6, bellfm: 1.4 }, tex: { none: 3 }, lufs: -12.5 },
+    synthpop: { bpm: [96, 122], mode: { aeolian: 3, major: 2.6, dorian: 1.2, mixolydian: .8 }, beat: { gated: 3, four80: 2 }, bass: { eighth: 3, octave: 2.4 }, keys: { juno: 3, brass: 1.4, glassfm: 1 }, comp: { hold: 2, pulse: 1.6, arp: 1.4 }, lead: { sawlead: 2.4, squarelead: 1.6, bellfm: 1.4 }, tex: { none: 3 }, lufs: -12.5 },
     house: { bpm: [118, 127], mode: { aeolian: 3, dorian: 3.4, major: .8, mixolydian: .8 }, beat: { fourhouse: 3, swinghouse: 2 }, bass: { offbeat: 2, synco: 3 }, keys: { stab: 2, organ: 1.6, m1: 1.8, rhodes: 1.2 }, comp: { stab: 3, offstab: 1.4 }, lead: { pluck: 2, m1: 1.2, flute: .8, chop: 1.6, none: .5 }, tex: { none: 2, sweep: 1.4 }, lufs: -12 },
     techno: { bpm: [126, 138], mode: { aeolian: 3, phrygian: 2.6, dorian: 1 }, beat: { straight: 3, broken: 1 }, bass: { rumble: 3, roll: 2, acid: 1.8 }, keys: { dub: 3, stab: 1, hoover: .7 }, comp: { dubhit: 3, offstab: 1 }, lead: { blip: 2, acidlead: 1.4, bellfm: 1, none: 1.2 }, tex: { sweep: 2.4, none: 1 }, lufs: -12 },
     ambient: { bpm: [62, 84], mode: { lydian: 3, major: 2.2, aeolian: 2, dorian: 1.2 }, beat: { none: 4, pulse: 1 }, bass: { drone: 4 }, keys: { evolve: 3, choir: 1.6, juno: 1.2 }, comp: { swell: 4 }, lead: { felt: 2.4, bellfm: 1.8, glass: 1.8, flute: 1 }, tex: { wind: 2.4, rain: 1.4, vinyl: .5 }, lufs: -16.5 },
-    phonk: { bpm: [128, 156], mode: { phrygian: 3, aeolian: 3 }, beat: { drift: 3, fourphonk: 2.6 }, bass: { eight: 4 }, keys: { choir: 2, strings: 1.2, hoover: .8 }, comp: { hold: 3 }, lead: { cowbell: 6 }, tex: { vinyl: 1.4, none: 1 }, lufs: -10.5 },
-    electro: { bpm: [92, 142], mode: { aeolian: 3, major: 1.6, dorian: 1.4, lydian: 1 }, beat: { future: 2.4, breaks: 2, garage: 1.8, fourhouse: 1 }, bass: { sub: 2, reese: 1.8, synco: 1.2 }, keys: { supersaw: 2.6, juno: 1, glassfm: 1 }, comp: { chopsaw: 2, pulse: 1, hold: 1, arp: 1 }, lead: { chop: 2, pluck: 1.8, bellfm: 1.4, sawlead: 1 }, tex: { sweep: 1.6, none: 1.5 }, lufs: -12 }
+    phonk: { bpm: [128, 156], mode: { phrygian: 3, aeolian: 3 }, beat: { drift: 3.6, fourphonk: 1.8 }, bass: { eight: 4 }, keys: { choir: 2, strings: 1.2, hoover: .8 }, comp: { hold: 3 }, lead: { cowbell: 6 }, tex: { vinyl: 1.4, none: 1 }, lufs: -10.5 },
+    electro: { bpm: [128, 152], mode: { aeolian: 3, major: 1.6, dorian: 1.4, lydian: 1.4 }, beat: { future: 3, breaks: 2.2, garage: 1.4 }, bass: { reese: 2.6, sub: 2 }, keys: { supersaw: 4, glassfm: 1 }, comp: { chopsaw: 3.4, arp: .8 }, lead: { chop: 3, pluck: 1.4, bellfm: .8 }, tex: { sweep: 1.6, none: 1.5 }, lufs: -12 }
   };
   // 화음 진행(음계의 몇째 화음인지). 널리 쓰이는 일반적인 이어짐만 담음
   const PROG = {
