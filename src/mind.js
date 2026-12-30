@@ -24,7 +24,7 @@
       let c = choosePair(this.T, P, r); if (wild) { const g = this.lockIn(GN.sample(r, { mix: 1, wild: .28 })); c = { a: c.a, b: g }; }
       if (r.chance(.5)) c = { a: c.b, b: c.a }; const q = this.T.n ? this.T.prob(c.a, c.b) : { p: .5, v: 9 }; return { a: c.a, b: c.b, p: q.p, wild, id: hash(GN.hash(c.a), GN.hash(c.b)) }; }
     sim(a, b) { return this.T.k(a, b) / Math.sqrt(this.T.k(a, a) * this.T.k(b, b)); }
-    learn(p) { this.st.picks.push(p); this.feed(p); this.T.fit(this.n % 3 !== 0); }
+    learn(p) { this.st.picks.push(p); this.feed(p); this.T.fit(this.n % Math.max(3, this.n >> 5) !== 0); }
     star(g, t, name) { this.st.stars.push({ g, t, name }); this.T.add(g, null, .7); this.T.fit(true); }
     // 버릇: 이긴 곡과 "이 순간 좋아"에 나온 가락들 가운데 자주 고른 것을 조금씩 바꿔 다시 씀
     motifs() { const m = new Map(), put = (x, w) => { if (!x) return; const k = JSON.stringify(x), q = m.get(k) || { x, w: 0 }; q.w += w; m.set(k, q); }; for (const p of this.st.picks) { if (p.win === 'a' || p.win === 'b') put(p.win === 'a' ? p.ma : p.mb, p.why && [].concat(p.why).includes('lead') ? 3 : 1); } for (const s of this.st.stars) put(s.m, 3); return [...m.values()].sort((a, b) => b.w - a.w); }
