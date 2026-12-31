@@ -103,7 +103,7 @@ details { margin-top: 30px; max-width: 46em; } summary { font-weight: 700; curso
 @media (max-width: 760px) {
   header { padding: 10px 16px 4px; gap: 4px 14px; } h1 { font-size: 21px; flex: 1; } .vol input { width: 74px; } nav { order: 3; flex: 1 0 100%; justify-content: space-between; } nav button { padding: 8px 6px; font-size: 15px; }
   main { padding: 0 16px 20px; }
-  .stage { min-height: 560px; grid-template-rows: auto minmax(210px, 1fr) auto; } .slot { height: clamp(92px, 18vh, 170px); margin-inline: -8px; width: calc(100% + 16px); }
+  .stage { min-height: 540px; grid-template-rows: auto minmax(210px, 1fr) auto; } .slot { height: clamp(92px, 18vh, 170px); margin-inline: -8px; width: calc(100% + 16px); }
   .side { gap: 8px; } .ctl { gap: 8px; } .ctl button { padding-inline: 14px; font-size: 15px; } .choose { flex: 1; } .what { margin: 0; font-size: 15px; }
   .mid { grid-template-columns: 118px minmax(0, 1fr); gap: 10px; padding: 6px 0; } .body { min-height: 150px; } #say { font-size: 18px; margin-bottom: 10px; } .acts { gap: 6px; } .acts button { padding: 6px 12px; font-size: 15px; min-height: 40px; } .acts span { flex-basis: 100%; }
   .blank .mid { grid-template-columns: 1fr; text-align: center; align-content: center; } .blank .body { height: 250px; } .blank .acts { justify-content: center; } .blank #say { margin-inline: auto; }
